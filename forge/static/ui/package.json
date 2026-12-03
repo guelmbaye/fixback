@@ -1,0 +1,1 @@
+{"name":"fixback-gate0-ui","version":"0.0.1","private":true,"type":"module","scripts":{"build":"vite build --base=./"},"dependencies":{"@forge/bridge":"7.4.0"},"devDependencies":{"vite":"8.4.1"},"overrides":{"prosemirror-view":"1.42.3"}}

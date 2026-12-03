@@ -1,0 +1,17 @@
+{
+  "gate": "G0",
+  "version": "0.0.1",
+  "status": "LOCAL_PASS",
+  "native_status": "BLOCKED",
+  "local_tests_passed": 20,
+  "local_tests_total": 20,
+  "native_checks_executed": 0,
+  "limitations": [
+    "Synthetic keys and simulated Jira",
+    "Forge CLI and npm not executed",
+    "No deployment or real assignment",
+    "SQLite development ledger only"
+  ],
+  "executed_utc": "2026-12-02T13:41:40.153476+00:00",
+  "python": "3.13.5"
+}

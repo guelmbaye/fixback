@@ -1,0 +1,52 @@
+modules:
+  jira:issuePanel:
+    - key: fixback-panel
+      title: FIXBACK
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: ui
+      resolver:
+        endpoint: fixback-ui
+  rovo:agentConnector:
+    - key: fixback-agent
+      name: FIXBACK
+      description: Read-only customer fix feasibility probe.
+      productContexts: [ jira ]
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: fixback-a2a
+            streaming: false
+  endpoint:
+    - key: fixback-ui
+      remote: fixback-remote
+      auth:
+        appUserToken:
+          enabled: true
+    - key: fixback-a2a
+      remote: fixback-remote
+      route:
+        path: /a2a/json-rpc
+      auth:
+        appUserToken:
+          enabled: true
+remotes:
+  - key: fixback-remote
+    baseUrl: https://fixback.e-ntsi.com
+    operations: [ compute, storage ]
+    storage:
+      inScopeEUD: true
+resources:
+  - key: ui
+    path: static/ui/dist
+permissions:
+  scopes:
+    - read:app-user-token
+    - read:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+app:
+  id: ari:cloud:ecosystem::app/7e5a68c7-8dc5-4170-be33-c7b965adb617
+  runtime:
+    name: nodejs22.x
+

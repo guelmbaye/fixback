@@ -1,0 +1,14 @@
+services:
+  remote:
+    build:
+      context: ..
+      dockerfile: ops/Dockerfile
+    environment:
+      FORGE_APP_ID: ${FORGE_APP_ID:?Set registered Forge app ARI}
+    ports:
+      - "127.0.0.1:8765:8000"
+    volumes:
+      - gate0-data:/app/data
+    restart: unless-stopped
+volumes:
+  gate0-data:

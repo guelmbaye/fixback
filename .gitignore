@@ -1,0 +1,42 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node.js / Forge
+node_modules/
+dist/
+.forge/
+forge/manifest.local.yml
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime
+*.sqlite*
+*.db
+data/
+logs/
+*.log
+
+# Private evidence
+evidence/private/
+evidence/npm-audit*.json
+evidence/npm-dependencies.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
